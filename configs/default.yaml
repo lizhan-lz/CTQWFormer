@@ -1,0 +1,30 @@
+# Corrected release defaults, anchored to the historical grid-search settings.
+# Validation selection is intentionally different from historical train_v7.
+dataset:
+  name: MUTAG
+  root: data
+model:
+  hidden_dim: 64
+  num_layers: 2
+  heads: 4
+  dropout: 0.3
+  fusion: cat
+  use_attention_bias: true
+  use_sequence_model: true
+  temporal_mode: gru
+  dynamics: ctqw
+  learnable: true
+  num_steps: 4
+  delta_t: 1.0
+  hamiltonian_hidden_dim: 16
+training:
+  epochs: 100
+  folds: 10
+  seed: 42
+  val_fraction: 0.1
+  lr: 0.001
+  weight_decay: 0.0
+  batch_size: 1
+  patience: 50
+  device: auto
+  threads: 1

@@ -1,0 +1,84 @@
+# All variants use the same outer/inner splits and training seed.
+# A configuration is an executable experiment definition, not a result.
+variants:
+  - name: full
+    group: architecture
+    overrides: {}
+  - name: no_attention_bias
+    group: architecture
+    overrides: {model: {use_attention_bias: false}}
+  - name: no_sequence
+    group: architecture
+    overrides: {model: {use_sequence_model: false}}
+  - name: transformer_only
+    group: architecture
+    overrides: {model: {use_attention_bias: false, use_sequence_model: false}}
+  - name: sum_fusion
+    group: fusion
+    overrides: {model: {fusion: sum}}
+  - name: cat_fusion
+    group: fusion
+    overrides: {model: {fusion: cat}}
+  - name: ctqw_fixed
+    group: dynamics
+    overrides: {model: {dynamics: ctqw, learnable: false}}
+  - name: ctqw_learnable
+    group: dynamics
+    overrides: {model: {dynamics: ctqw, learnable: true}}
+  - name: heat_fixed
+    group: dynamics
+    overrides: {model: {dynamics: heat, learnable: false}}
+  - name: heat_learnable
+    group: dynamics
+    overrides: {model: {dynamics: heat, learnable: true}}
+  - name: rw_fixed
+    group: dynamics
+    overrides: {model: {dynamics: rw, learnable: false}}
+  - name: rw_learnable
+    group: dynamics
+    overrides: {model: {dynamics: rw, learnable: true}}
+  - name: temporal_mlp
+    group: temporal
+    overrides: {model: {temporal_mode: mlp}}
+  - name: temporal_gru
+    group: temporal
+    overrides: {model: {temporal_mode: gru}}
+  - name: repeated_final
+    group: temporal
+    overrides: {model: {temporal_mode: repeated_final}}
+  - name: layers_1
+    group: depth
+    overrides: {model: {num_layers: 1}}
+  - name: layers_2
+    group: depth
+    overrides: {model: {num_layers: 2}}
+  - name: layers_3
+    group: depth
+    overrides: {model: {num_layers: 3}}
+  - name: layers_4
+    group: depth
+    overrides: {model: {num_layers: 4}}
+  - name: layers_5
+    group: depth
+    overrides: {model: {num_layers: 5}}
+  - name: layers_6
+    group: depth
+    overrides: {model: {num_layers: 6}}
+  - name: steps_1
+    group: time
+    overrides: {model: {num_steps: 1}}
+  - name: steps_2
+    group: time
+    overrides: {model: {num_steps: 2}}
+  - name: steps_3
+    group: time
+    overrides: {model: {num_steps: 3}}
+  - name: steps_4
+    group: time
+    overrides: {model: {num_steps: 4}}
+  - name: steps_5
+    group: time
+    overrides: {model: {num_steps: 5}}
+  - name: steps_6
+    group: time
+    overrides: {model: {num_steps: 6}}

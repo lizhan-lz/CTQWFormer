@@ -1,0 +1,3 @@
+dataset:
+  name: IMDB-MULTI
+  root: data

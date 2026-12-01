@@ -1,0 +1,18 @@
+{
+  "release": "0.1.0",
+  "origin": "User-provided CTQWFormer research project",
+  "relationship": "Clean corrected consolidation; hashes identify source inputs, not claims of byte-for-byte copying or historical-score reproduction.",
+  "source_files": {
+    "ctqwformer/CTQWformer.py": "ee681372fb8da6a4b71106453f207622dd07a37f6c98d91d33504ef6c69ef88f",
+    "ctqwformer/QWEncoding.py": "eb6c71633870a4bdf9bc8777c270b082f8ef94de024cb0602ee2516a4a9b5aa4",
+    "ctqwformer/gqw_recu.py": "a271d35b5d7c0af59acd4e37350dbc065184987171a48afc8541f8a23329c677",
+    "ctqwformer/Att_Bias.py": "1cd1bdb79dc6b66aa32c071b33377230f2a023b012bc6305c757974027c68f53",
+    "ctqwformer/Datasetloader.py": "e7e3d25f7b1fa8bc320acc9e36c946ace3de2e8823760e3b818f5a16d4d3fdd5",
+    "ctqwformer/train_v7.py": "fb42c0a35acb756d5e0a601a5e5d1b9b85047459886f0b0ab7951abbd7871bfb",
+    "ctqwformer/grid_search_test.py": "76cb3295e2d1884d4c0b3e5c74a21d41c1cce6f1519bc2f13ad5a0f53dd58a54",
+    "revision_experiments/r2c5_2026-09-20/revised_ctqwformer.py": "15c4ec7e56d577b6fd5bf74cdca35f90f8e683ed65f1b3c7d1ed0f5e747c7fb3",
+    "revision_experiments/r2c5_2026-09-20/revised_qwgr.py": "a28cfac99daf64ff159ab579150e39aa538a5d23866a37f43e140fb241bc7a22",
+    "revision_experiments/r2c6_2026-09-20/controlled_dynamics.py": "4cadc798a41d9583355d63a697171e0ea655e97fefd6bfb61e6504f126b2c2b3"
+  },
+  "excluded": "Historical outputs, data, manuscript and review correspondence, third-party baseline vendor copies, unused density-matrix helper."
+}
