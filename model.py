@@ -1,15 +1,10 @@
-"""Corrected CTQWFormer with masked attention and per-node temporal encoding.
-
-The historical graph-pool/broadcast layer structure is retained. Corrections
-change the implementation version: historical weights and scores do not
-transfer without retraining and an independently specified evaluation protocol.
-"""
+"""CTQWFormer with masked attention and per-node temporal encoding."""
 import torch
 from torch import nn
 from torch_geometric.data import Batch
 from torch_geometric.utils import to_dense_batch
 
-from .dynamics import DynamicsEncoder
+from dynamics import DynamicsEncoder
 
 
 class TemporalEncoder(nn.Module):

@@ -1,13 +1,7 @@
-"""TU graph preprocessing, reproducible partitions and smoke-only synthetic data."""
-
-from __future__ import annotations
-
-import hashlib
-import json
+"""TU graph loading and stratified train/validation/test partitions."""
 import math
 from pathlib import Path
-import struct
-from typing import Iterable, Sequence
+from typing import Sequence
 
 import numpy as np
 from sklearn.model_selection import StratifiedKFold, train_test_split
@@ -95,60 +89,3 @@ def make_splits(
             )
         result.append({"train": train.tolist(), "val": val.tolist(), "test": test.tolist()})
     return result
-
-
-def make_synthetic_dataset(seed: int = 42, graphs_per_class: int = 10) -> list[Data]:
-    """Return tiny cycle/star graphs with constant one-channel node features.
-
-    These generated graphs are for CPU integration demos only. A local random
-    generator avoids changing the caller's PyTorch random state.
-    """
-    if isinstance(graphs_per_class, bool) or not isinstance(graphs_per_class, int) or graphs_per_class < 1:
-        raise ValueError("graphs_per_class must be a positive integer")
-    generator = torch.Generator().manual_seed(seed)
-    graphs = []
-    for label in (0, 1):
-        for _ in range(graphs_per_class):
-            nodes = int(torch.randint(5, 10, (1,), generator=generator).item())
-            if label == 0:
-                edges = [(i, (i + 1) % nodes) for i in range(nodes)]
-            else:
-                edges = [(0, i) for i in range(1, nodes)]
-            edges += [(j, i) for i, j in edges]
-            edge_index = torch.tensor(edges, dtype=torch.long).t().contiguous()
-            permutation = torch.randperm(nodes, generator=generator)
-            graphs.append(Data(
-                x=torch.ones(nodes, 1), edge_index=permutation[edge_index],
-                y=torch.tensor([label], dtype=torch.long), num_nodes=nodes,
-            ))
-    order = torch.randperm(len(graphs), generator=generator).tolist()
-    return [graphs[index] for index in order]
-
-
-def dataset_fingerprint(dataset: Iterable[Data]) -> str:
-    """SHA-256 binding graph order, node count and ordered x/edge_index/y tensors.
-
-    Tensor metadata and length-prefixed bytes prevent shape/dtype or field
-    boundary ambiguity. Other PyG attributes are outside the model-input hash.
-    """
-    digest = hashlib.sha256(b"ctqwformer-dataset-v1")
-
-    def feed(value: bytes) -> None:
-        digest.update(struct.pack(">Q", len(value)))
-        digest.update(value)
-
-    count = 0
-    for count, graph in enumerate(dataset, start=1):
-        feed(str(count - 1).encode("ascii"))
-        feed(str(graph.num_nodes).encode("ascii"))
-        for field in ("x", "edge_index", "y"):
-            value = getattr(graph, field, None)
-            feed(field.encode("ascii"))
-            if value is None:
-                feed(b"None")
-                continue
-            tensor = value.detach().cpu().contiguous()
-            feed(json.dumps({"dtype": str(tensor.dtype), "shape": list(tensor.shape)}, sort_keys=True).encode("ascii"))
-            feed(tensor.reshape(-1).view(torch.uint8).numpy().tobytes())
-    feed(str(count).encode("ascii"))
-    return digest.hexdigest()
